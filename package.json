@@ -1,0 +1,42 @@
+{
+    "name": "ask-testi",
+    "version": "1.0.0",
+    "description": "Sevgililer Günü Özel Aşk Testi",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "dist": "electron-builder"
+    },
+    "author": "Antigravity",
+    "license": "ISC",
+    "devDependencies": {
+        "electron": "^28.2.0",
+        "electron-builder": "^24.9.1"
+    },
+    "build": {
+        "appId": "com.valentines.quiz",
+        "productName": "Seni Ne Kadar Tanıyorum?",
+        "win": {
+            "target": "nsis",
+            "icon": "icon-512.png"
+        },
+        "nsis": {
+            "oneClick": false,
+            "allowToChangeInstallationDirectory": true
+        },
+        "files": [
+            "**/*",
+            "!dist*",
+            "!music"
+        ],
+        "extraResources": [
+            {
+                "from": "music",
+                "to": "music",
+                "filter": [
+                    "**/*"
+                ]
+            }
+        ]
+    }
+}

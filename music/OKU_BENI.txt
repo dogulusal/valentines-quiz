@@ -1,0 +1,15 @@
+🎵 MÜZİK EKLEME KILAVUZU (GÜNCELLENDİ) 🎵
+
+Harika haber! Artık birden fazla şarkı ekleyebilirsin.
+
+Yapman Gereken:
+1. Sevdiğin 3 şarkıyı (MP3 formatında) buraya kopyala.
+2. İsimlerini şu şekilde değiştir:
+   - ati242_1.mp3
+   - ati242_2.mp3
+   - ati242_3.mp3
+
+Oyunda 🎹 (Trap/Piyanist) modunu açtığında, bu şarkılardan biri rastgele çalacak!
+
+Eğer sadece 1 şarkı varsa, ismini "ati242_1.mp3" yapman yeterli.
+Hifi keyifler! 🎧

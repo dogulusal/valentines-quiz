@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💕 Beni Ne Kadar Tanıyorsun Testi</title>
+    <meta name="description" content="Sevgililer Günü özel aşk testi - Beni ne kadar tanıyorsun?">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#ff6b95">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Aşk Testi">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Fonts & Styles -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Pause Screen -->
+    <div id="pauseOverlay" class="pause-overlay">
+        <div class="pause-content">
+            <h1>OYUN DURAKLATILDI ⏸️</h1>
+            <p>Devam etmek için ESC'ye bas</p>
+        </div>
+    </div>
+
+    <!-- ===== WELCOME SCREEN ===== -->
+    <section class="screen active" id="welcomeScreen">
+        <div class="glass-card welcome-card">
+            <div class="heart-pulse">💝</div>
+            <h1 class="title-romantic">Beni Ne Kadar<br>Tanıyorsun Testi?</h1>
+            <p class="subtitle">14 Şubat'a özel, sana hazırladığım minik bir sürpriz... 💌</p>
+            <p class="subtitle-small">Her yanlış cevap bir kalp kaybettirir.<br>Soruları doğru cevapla ve Doğukan'ı
+                öldürme! 😱</p>
+            <button class="btn-start" id="btnStart" onclick="startGame()">
+                <span>Hazır mısın? 💕</span>
+            </button>
+            <button class="btn-install" id="btnInstall" style="display: none;" onclick="installApp()">
+                <span>📲 Uygulamayı Yükle</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== GALLOWS + CHARACTER AVATAR ===== -->
+    <div class="character-container" id="characterContainer">
+        <!-- Gallows Structure -->
+        <svg class="gallows-svg" viewBox="0 0 140 250" id="gallowsSvg">
+            <!-- Vertical pole -->
+            <rect x="20" y="0" width="12" height="250" fill="#8B6914" rx="2" />
+            <rect x="22" y="0" width="8" height="250" fill="#A0782C" rx="1" />
+            <!-- Horizontal beam -->
+            <rect x="20" y="0" width="80" height="10" fill="#8B6914" rx="2" />
+            <rect x="20" y="2" width="80" height="6" fill="#A0782C" rx="1" />
+            <!-- Diagonal -->
+            <line x1="32" y1="50" x2="55" y2="10" stroke="#7a5c14" stroke-width="5" stroke-linecap="round" />
+            <!-- Base -->
+            <rect x="10" y="240" width="35" height="10" fill="#7a5c14" rx="2" />
+            <!-- Rope (#263238) -->
+            <g id="ropeGroup">
+                <line x1="70" y1="10" x2="70" y2="245" stroke="#263238" stroke-width="4" id="ropeStrand1"
+                    stroke-linecap="round" />
+                <line x1="68" y1="10" x2="68" y2="245" stroke="#37474F" stroke-width="1.5" id="ropeStrand2"
+                    stroke-linecap="round" opacity="0.3" />
+                <circle cx="70" cy="245" r="4" fill="#263238" id="ropeKnot" />
+            </g>
+        </svg>
+
+        <!-- Character -->
+        <svg viewBox="0 0 140 200" class="character-svg" id="characterSvg" style="overflow: visible">
+
+            <!-- ======= LAYER 1: ARMS (Widened wrist, clean connection) ======= -->
+            <!-- Left arm: top matches sleeve opening (16,108) to (36,112) -->
+            <path d="M16,108 L36,112 Q36,125 34,140 L32,165 L20,165 L18,140 Q14,125 16,108 Z" fill="#eac096" />
+            <!-- Muscle -->
+            <path d="M20,120 Q24,130 22,145" stroke="#d4a373" stroke-width="1" fill="none" opacity="0.5" />
+
+            <!-- Right arm: top matches sleeve opening (124,108) to (104,112) -->
+            <path d="M124,108 L104,112 Q104,125 106,140 L108,165 L120,165 L122,140 Q126,125 124,108 Z" fill="#eac096" />
+            <!-- Muscle -->
+            <path d="M120,120 Q116,130 118,145" stroke="#d4a373" stroke-width="1" fill="none" opacity="0.5" />
+
+            <!-- ======= LAYER 2: SHIRT (Redesigned Sleeves - Straight Cut) ======= -->
+            <!-- Sleeves: Straight cut across bicep, angular -->
+            <!-- Left Sleeve: From shoulder (36,90) out to (16,108), then straight cut to body (40,110) -->
+
+            <!-- Shirt Body & Sleeves - Unified -->
+            <path d="M55,86 L70,86 L85,86 
+                     Q98,88 104,90 L124,108 L104,112 
+                     L100,130 L92,175 L48,175 L40,130 
+                     L36,112 L16,108 
+                     L36,90 Q42,88 55,86" fill="#f4f4f4" class="char-body" />
+
+            <!-- Sleeve Hem Lines (Straight/Clean) -->
+            <path d="M16,108 L36,112" stroke="#ddd" stroke-width="1" fill="none" />
+            <path d="M124,108 L104,112" stroke="#ddd" stroke-width="1" fill="none" />
+
+            <!-- Placket -->
+            <rect x="66" y="86" width="8" height="89" fill="#f0f0f0" />
+            <line x1="70" y1="90" x2="70" y2="175" stroke="#ddd" stroke-width="0.5" />
+            <circle cx="70" cy="98" r="1.5" fill="#555" />
+            <circle cx="70" cy="113" r="1.5" fill="#555" />
+            <circle cx="70" cy="128" r="1.5" fill="#555" />
+            <circle cx="70" cy="143" r="1.5" fill="#555" />
+
+            <!-- Collar -->
+            <path d="M52,84 L66,86 L70,96 L74,86 L88,84 L70,105 Z" fill="#fff" stroke="#eee" stroke-width="0.5" />
+
+            <!-- M ♥ D on RIGHT (Left chest) -->
+            <g transform="translate(82, 118)">
+                <text x="0" y="0" text-anchor="middle" font-family="'Dancing Script', cursive" font-size="11"
+                    fill="#9b5de5" font-weight="bold">M</text>
+                <text x="7" y="0" text-anchor="middle" font-size="10" fill="#9b5de5">♥</text>
+                <text x="14" y="0" text-anchor="middle" font-family="'Dancing Script', cursive" font-size="11"
+                    fill="#9b5de5" font-weight="bold">D</text>
+            </g>
+
+            <!-- ======= LAYER 3: NECK ======= -->
+            <rect x="63" y="72" width="14" height="18" fill="#eac096" rx="3" />
+
+            <!-- Chain necklace -->
+            <path d="M60,90 Q64,93 68,91 Q70,94 72,91 Q76,93 80,90" stroke="#c0c0c0" stroke-width="1.8" fill="none"
+                stroke-linecap="round" stroke-dasharray="2.5 1.5" />
+
+            <!-- ======= LAYER 4: HEAD ======= -->
+            <path d="M48,28 Q48,14 70,10 Q92,14 92,28 L92,50 Q92,64 84,72 Q78,76 70,76 Q62,76 56,72 Q48,64 48,50 Z"
+                fill="#eac096" class="char-head" />
+            <path d="M50,55 Q56,70 70,74 Q84,70 90,55" fill="none" stroke="#d4a373" stroke-width="0.8" opacity="0.3" />
+
+            <!-- Ears -->
+            <path d="M48,42 Q43,40 44,50 Q45,54 48,52" fill="#eac096" />
+            <path d="M92,42 Q97,40 97,50 Q96,54 92,52" fill="#eac096" />
+
+            <!-- ======= LAYER 5: HAIR ======= -->
+            <path d="M48,30 Q47,20 54,14 Q62,8 70,8 Q78,8 86,14 Q94,20 92,32 
+                      Q90,22 84,16 Q76,12 70,11 Q62,12 55,16 Q49,22 48,30" fill="#2c1b18" />
+            <path d="M47,26 
+                     Q45,10 60,4 
+                     Q75,-2 92,6 
+                     Q100,12 96,28 
+                     Q94,36 92,34
+                     Q92,20 84,14 
+                     Q72,10 60,12 
+                     Q50,16 47,26" fill="#3E2723" class="char-hair" />
+            <path d="M50,18 
+                     Q55,0 72,-2 
+                     Q88,0 94,14" fill="#4E342E" />
+            <path d="M52,14 Q65,4 82,6" stroke="#5D4037" stroke-width="1.5" fill="none" opacity="0.4" />
+
+            <!-- Sideburns -->
+            <path d="M48,30 L47,42 L50,40 Q49,34 48,30" fill="#3E2723" />
+            <path d="M92,30 L93,42 L90,40 Q91,34 92,30" fill="#3E2723" />
+
+            <!-- ======= LAYER 6: FACE ======= -->
+            <!-- Eyebrows -->
+            <path d="M53,36 Q58,34 64,35 L63,38 Q58,37 53,39 Z" fill="#2c1b18" />
+            <path d="M76,34 Q82,33 87,36 L87,38 Q82,36 76,37 Z" fill="#2c1b18" />
+
+            <!-- Eyes -->
+            <g class="char-eyes">
+                <g id="eyeLeft" style="transform-origin: 58px 43px;">
+                    <ellipse cx="58" cy="43" rx="5" ry="4.5" fill="white" />
+                    <circle cx="58" cy="43" r="3.2" fill="#5D4037" />
+                    <circle cx="58" cy="43" r="1.8" fill="#1a0800" />
+                    <circle cx="56.8" cy="41.8" r="1" fill="white" opacity="0.9" />
+                </g>
+                <g id="eyeRight" style="transform-origin: 82px 43px;">
+                    <ellipse cx="82" cy="43" rx="5" ry="4.5" fill="white" />
+                    <circle cx="82" cy="43" r="3.2" fill="#5D4037" />
+                    <circle cx="82" cy="43" r="1.8" fill="#1a0800" />
+                    <circle cx="80.8" cy="41.8" r="1" fill="white" opacity="0.9" />
+                </g>
+            </g>
+
+            <!-- Nose & Mouth -->
+            <path d="M70,47 L69,56 Q71,59 73,56" stroke="#d4a373" stroke-width="1.3" fill="none"
+                stroke-linecap="round" />
+            <path d="M62,64 Q70,70 78,64" fill="#ffffff" />
+            <path d="M62,64 Q70,70 78,64" stroke="#a16e5b" stroke-width="1.5" fill="none" class="char-mouth"
+                id="mouth" />
+
+            <!-- ======= LAYER 7: NECK ROPE ======= -->
+            <path d="M55,80 Q55,91 70,94 Q85,91 85,80" stroke="#263238" stroke-width="7" fill="none"
+                stroke-linecap="round" id="neckLoop" />
+            <circle cx="70" cy="94" r="5.5" fill="#263238" />
+            <circle cx="70" cy="94" r="3" fill="#37474F" />
+
+        </svg>
+        <!-- Speech Bubble -->
+        <div class="speech-bubble" id="avatarBubble">Seni seviyorum! ❤️</div>
+    </div>
+
+    <!-- ===== QUIZ SCREEN ===== -->
+    <section class="screen" id="quizScreen">
+        <div class="quiz-header">
+            <div class="quiz-header-top">
+
+                <div class="header-controls">
+                    <button class="music-btn" id="nightModeBtn" onclick="toggleNightMode()" aria-label="Gece Modu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Müzik">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="quiz-stats">
+                <span class="question-counter" id="questionCounter">1 / 10</span>
+            </div>
+        </div>
+
+        <div class="glass-card quiz-card">
+            <div class="lives-container" id="livesContainer">
+                <span class="life-heart">❤️</span>
+                <span class="life-heart">❤️</span>
+                <span class="life-heart">❤️</span>
+            </div>
+            <!-- Level Badge (Centered & Larger) -->
+            <div class="level-badge-container">
+                <div class="level-badge" id="levelBadge">
+                    <span class="level-icon">⭐</span>
+                    <span class="level-text" id="levelText">Kolay</span>
+                </div>
+            </div>
+
+            <!-- Timer + Hint row above question -->
+            <div class="timer-hint-row">
+                <button class="hint-btn" id="hintBtn" onclick="useHint()"
+                    title="%50 Joker — Yanlış şıkların yarısını eler.">💡 Kalan joker: <span
+                        id="hintCount">3</span></button>
+                <div class="timer-container" id="timerContainer">
+                    <svg class="timer-svg" viewBox="0 0 44 44">
+                        <circle class="timer-bg" cx="22" cy="22" r="20" />
+                        <circle class="timer-progress" id="timerProgress" cx="22" cy="22" r="20" />
+                    </svg>
+                    <span class="timer-text" id="timerText">20</span>
+                </div>
+            </div>
+            <div class="question-number" id="questionNumber">Soru 1</div>
+            <h2 class="question-text" id="questionText">Soru metni buraya gelecek</h2>
+            <div class="options-container" id="optionsContainer">
+            </div>
+        </div>
+
+        <!-- Level Up Overlay -->
+        <div class="level-up-overlay" id="levelUpOverlay">
+            <div class="level-up-content" id="levelUpContent">
+                <div class="level-up-icon">🚀</div>
+                <div class="level-up-title" id="levelUpTitle">Seviye 2!</div>
+                <div class="level-up-subtitle" id="levelUpSubtitle">Sorular zorlaşıyor...</div>
+            </div>
+        </div>
+
+        <!-- Feedback overlay -->
+        <div class="feedback-overlay" id="feedbackOverlay">
+            <div class="feedback-content" id="feedbackContent">
+                <div class="feedback-icon" id="feedbackIcon">💖</div>
+                <p class="feedback-text" id="feedbackText">Harika!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GAME OVER SCREEN ===== -->
+    <section class="screen" id="gameOverScreen">
+        <div class="game-over-content">
+            <div class="ghost-icon">👻</div>
+            <h1 class="game-over-title">Doğukan'ı öldürdün...</h1>
+            <p class="game-over-text">Maalesef 3 canın da bitti!</p>
+            <button class="btn-start btn-retry" onclick="startGame()">
+                <span>Yeniden Dene 🔄</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== RESULT SCREEN ===== -->
+    <section class="screen" id="resultScreen">
+        <div class="fireworks-container" id="fireworksContainer"></div>
+        <div class="glass-card result-card">
+            <div class="result-hearts" id="resultHearts"></div>
+            <h1 class="result-title" id="resultTitle">Tebrikler!</h1>
+            <p class="result-score" id="resultScore"></p>
+            <div class="love-message" id="loveMessage">
+                <p class="love-text" id="loveText"></p>
+            </div>
+            <button class="btn-start btn-replay" onclick="replayGame()">
+                <span>Tekrar Oyna 🔄</span>
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Service Worker & PWA Install
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('btnInstall').style.display = 'inline-block';
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    if (result.outcome === 'accepted') {
+                        document.getElementById('btnInstall').style.display = 'none';
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        }
+
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('btnInstall').style.display = 'none';
+        });
+    </script>
+
+
+</body>
+
+</html>
